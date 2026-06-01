@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lucky Leprechaun 💚</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom, #87ceeb, #ffffff);
+        overflow: hidden;
+    }
+
+    h1 {
+        color: green;
+        margin-top: 20px;
+    }
+
+    .rainbow {
+        font-size: 60px;
+        margin: 20px;
+        animation: float 3s infinite ease-in-out;
+    }
+
+    .leprechaun {
+        font-size: 80px;
+        animation: dance 1s infinite alternate;
+    }
+
+    @keyframes dance {
+        from { transform: rotate(-10deg); }
+        to { transform: rotate(10deg); }
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    button {
+        padding: 15px 25px;
+        font-size: 18px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background: darkgreen;
+    }
+
+    #message {
+        margin-top: 20px;
+        font-size: 20px;
+        color: #333;
+        min-height: 60px;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: fall 5s linear infinite;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh); }
+        100% { transform: translateY(110vh); }
+    }
+</style>
+</head>
+<body>
+
+<h1>🍀 Lucky Leprechaun Joke Machine 🍀</h1>
+
+<div class="rainbow">🌈</div>
+<div class="leprechaun">🧝‍♂️</div>
+
+<p>Hey my love 💚</p>
+<p>This leprechaun is here to make you laugh 😤✨</p>
+
+<button onclick="tellJoke()">Tell Me a Joke 🍀😂</button>
+
+<div id="message"></div>
+
+<script>
+const jokes = [
+    "Why don’t leprechauns get mad? 🍀 Because they always keep their cool-dron!",
+    "Why did the leprechaun go outside? 🌈 To sit on his patio of gold!",
+    "What do you call a leprechaun prank? 🍀 A little trick of the trade!",
+    "Why are leprechauns so good at hiding? 👀 Because they’re a little shady!",
+    "What’s a leprechaun’s favorite music? 🎶 Sham-rock and roll!",
+    "Why did the leprechaun cross the road? 🍀 To get to the pot of gold on the other side!",
+    "What do leprechauns text their friends? 📱 'Gold you later!'",
+    "Why don’t leprechauns ever lose? 🏆 Because they have luck on their side!",
+    "What’s a leprechaun’s favorite cereal? 🥣 Lucky Charms of course!",
+    "Why was the leprechaun so relaxed? 😌 Because he had pot-ential!"
+];
+
+function tellJoke() {
+    const randomJoke = jokes[Math.floor(Math.random() * jokes.length)];
+    document.getElementById("message").innerHTML = randomJoke;
+
+    // spawn hearts
+    for (let i = 0; i < 20; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+}
+</script>
+
+</body>
+</html>
